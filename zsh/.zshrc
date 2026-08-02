@@ -24,6 +24,7 @@ DISABLE_AUTO_TITLE="true"
 HYPHEN_INSENSITIVE="true"
 ENABLE_CORRECTION="true"
 COMPLETION_WAITING_DOTS="true"
+skip_global_compinit=1
 
 plugins=(
   git
@@ -37,13 +38,25 @@ if [[ -f "$ZSH/oh-my-zsh.sh" ]]; then
   source "$ZSH/oh-my-zsh.sh"
 fi
 
-# ── Custom plugins (installed by install.sh) ──────────────────────────────────
-[[ -f "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
-  source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
-[[ -f "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
-  source "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+# ── Completion (must run before fzf-tab) ──────────────────────────────────────
+autoload -Uz compinit
+if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
+  compinit
+else
+  compinit -C
+fi
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+
+# fzf-tab replaces the completion menu — load right after compinit
 [[ -f "$HOME/.zsh/fzf-tab/fzf-tab.plugin.zsh" ]] && \
   source "$HOME/.zsh/fzf-tab/fzf-tab.plugin.zsh"
+
+# ── Custom plugins ────────────────────────────────────────────────────────────
+[[ -f "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh" ]] && \
+  source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # ── History ───────────────────────────────────────────────────────────────────
 HISTFILE="$HOME/.zsh_history"
@@ -62,18 +75,6 @@ setopt INC_APPEND_HISTORY
 if command -v fzf &>/dev/null; then
   bindkey '^R' fzf-history
 fi
-
-# ── Completion ────────────────────────────────────────────────────────────────
-autoload -Uz compinit
-if [[ -n ${ZDOTDIR}/.zcompdump(#qN.mh+24) ]]; then
-  compinit
-else
-  compinit -C
-fi
-
-zstyle ':completion:*' menu select
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
-zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 # ── Language version managers ─────────────────────────────────────────────────
 # Python (pyenv)
@@ -119,7 +120,10 @@ if command -v zoxide &>/dev/null; then
 fi
 
 if command -v fzf &>/dev/null; then
+  # Don't let fzf hijack Tab — fzf-tab handles completion
+  export FZF_COMPLETION=0
   source <(fzf --zsh 2>/dev/null) 2>/dev/null || true
+  bindkey '^I' expand-or-complete
   export FZF_DEFAULT_COMMAND='fd --type f --hidden --follow --exclude .git 2>/dev/null || find . -type f'
   export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border rounded --color=fg:#cdd6f4,bg:#1e1e2e,hl:#cba6f7,fg+:#cdd6f4,bg+:#313244,hl+:#cba6f7,info:#9399b2,prompt:#89b4fa,pointer:#f38ba8,marker:#a6e3a1,spinner:#89b4fa,header:#9399b2'
   export FZF_CTRL_T_OPTS='--preview "bat --color=always --line-range=:500 {} 2>/dev/null || cat {}"'
@@ -172,3 +176,7 @@ fi
 
 # ── Local overrides (not tracked in git) ──────────────────────────────────────
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# syntax-highlighting must be the last plugin loaded
+[[ -f "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]] && \
+  source "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
