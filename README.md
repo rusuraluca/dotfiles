@@ -1,8 +1,6 @@
 # dotfiles
 
-Personal terminal environment for **Raluca** — a premium, productivity-focused macOS iTerm + Zsh setup designed for serious software engineering.
-
-Inspired by the [Embark theme](https://github.com/embark-theme/iterm), built to feel like a personal engineering cockpit: beautiful enough to inspire creativity, powerful enough for daily development.
+Personal terminal environment for me.
 
 ## What's included
 
@@ -43,8 +41,8 @@ dotfiles/
 
 | Profile | Purpose |
 |---------|---------|
-| **Coding** | Default dev environment — blur, transparency, dashboard |
-| **Focus** | Minimal distractions — no dashboard, higher opacity |
+| **Coding** | Default dev environment, blur, transparency, dashboard |
+| **Focus** | Minimal distractions, no dashboard, higher opacity |
 | **Debug** | Shell tracing + debug env vars |
 
 ### Starship prompt
@@ -83,7 +81,7 @@ cd ~/dotfiles
 
 Then:
 
-1. **Restart iTerm2** — select the **Coding** profile
+1. **Restart iTerm2**, select the **Coding** profile
 2. **Import Embark colors** (if not auto-imported): iTerm2 → Settings → Profiles → Colors → Color Presets → Import → `iterm/Embark.itermcolors`
 3. **Set font**: JetBrainsMono Nerd Font, enable ligatures
 4. **Open Neovim once** to bootstrap plugins: `nvim`
@@ -149,7 +147,7 @@ Colors use Embark-inspired Catppuccin Mocha palette (`#cba6f7`, `#89b4fa`, `#a6e
 
 ### Neovim colorscheme
 
-Edit `nvim/lua/plugins/init.lua` — default is Catppuccin Mocha (pairs well with Embark).
+Edit `nvim/lua/plugins/init.lua`, default is Catppuccin Mocha (pairs well with Embark).
 
 ## Adding plugins
 
@@ -218,8 +216,8 @@ export DOTFILES_WORKSPACE="$HOME/work/projects"
 
 ## License
 
-Personal configuration — feel free to fork and adapt.
+Personal configuration, feel free to fork and adapt.
 
 ---
 
-Built with care by Raluca · [raluca.rusu.io](https://raluca.rusu.io)
+Built with care by [me](https://raluca.rusu.io)
