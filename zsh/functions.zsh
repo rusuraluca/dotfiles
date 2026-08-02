@@ -44,7 +44,7 @@ dotfiles-dashboard() {
 
 # ── Project launcher ──────────────────────────────────────────────────────────
 dotfiles-projects() {
-  local workspace="${DOTFILES_WORKSPACE:-$HOME/Developer}"
+  local workspace="${DOTFILES_WORKSPACE:-$HOME/workspace}"
   mkdir -p "$workspace"
 
   if command -v fzf &>/dev/null; then

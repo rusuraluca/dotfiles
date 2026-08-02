@@ -23,14 +23,10 @@ brew "gnu-sed"
 brew "gawk"
 
 # Language runtimes & version managers
-brew "pyenv"
-brew "pyenv-virtualenv"
+brew "mise"
 brew "fnm"
 brew "rustup-init"
 brew "go"
-brew "ruby"
-brew "rbenv"
-brew "ruby-build"
 brew "gcc"
 brew "cmake"
 brew "pkg-config"
@@ -42,6 +38,9 @@ brew "kubectl"
 brew "kubectx"
 brew "helm"
 
+# Database
+brew "postgresql@14"
+
 # Fonts
 cask "font-jetbrains-mono-nerd-font"
 cask "font-jetbrains-mono"
@@ -50,3 +49,4 @@ cask "font-jetbrains-mono"
 cask "visual-studio-code"
 cask "cursor"
 cask "iterm2"
+cask "rectangle"

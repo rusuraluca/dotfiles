@@ -90,26 +90,39 @@ link_file "$DOTFILES/iterm/profile.json" "$DYNAMIC_PROFILES/raluca-dotfiles.json
 ok "iTerm profiles linked — restart iTerm2 to load Coding, Focus, and Debug profiles"
 
 # ── Workspace ─────────────────────────────────────────────────────────────────
-mkdir -p "$HOME/Developer"
-ok "Developer workspace ready at ~/Developer"
+mkdir -p "$HOME/workspace"
+ok "Workspace ready at ~/workspace"
+
+# ── macOS defaults ────────────────────────────────────────────────────────────
+if [[ -x "$DOTFILES/scripts/macos-defaults.sh" ]]; then
+  log "Applying macOS defaults..."
+  "$DOTFILES/scripts/macos-defaults.sh"
+fi
 
 # ── Shell ─────────────────────────────────────────────────────────────────────
 if [[ "$SHELL" != */zsh ]]; then
   warn "Default shell is not zsh. Run: chsh -s $(which zsh)"
 fi
 
-# ── Python defaults ───────────────────────────────────────────────────────────
-if command -v pyenv &>/dev/null && ! pyenv versions --bare 2>/dev/null | grep -q .; then
-  log "Installing default Python via pyenv..."
-  pyenv install 3.12 2>/dev/null || true
-  pyenv global 3.12 2>/dev/null || true
-fi
-
 # ── Node defaults ─────────────────────────────────────────────────────────────
 if command -v fnm &>/dev/null; then
   log "Installing default Node via fnm..."
-  fnm install --lts 2>/dev/null || true
-  fnm default lts-latest 2>/dev/null || true
+  fnm install 25 2>/dev/null || fnm install --lts 2>/dev/null || true
+  fnm default 25 2>/dev/null || fnm default lts-latest 2>/dev/null || true
+fi
+
+# ── Git defaults ──────────────────────────────────────────────────────────────
+if command -v git &>/dev/null; then
+  git config --global push.autoSetupRemote true 2>/dev/null || true
+  git config --global credential.helper osxkeychain 2>/dev/null || true
+  ok "Git defaults configured"
+fi
+
+# ── SSH keychain ──────────────────────────────────────────────────────────────
+if [[ -f "$HOME/.ssh/id_ed25519" ]]; then
+  [[ -f "$HOME/.ssh/config" ]] && chmod 600 "$HOME/.ssh/config"
+  ssh-add --apple-use-keychain "$HOME/.ssh/id_ed25519" 2>/dev/null || true
+  ok "SSH key added to keychain"
 fi
 
 echo ""

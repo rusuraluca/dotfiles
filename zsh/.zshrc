@@ -3,7 +3,7 @@
 # Managed via ~/dotfiles — do not edit ~/.zshrc directly
 
 export DOTFILES="${DOTFILES:-$HOME/dotfiles}"
-export DOTFILES_WORKSPACE="${DOTFILES_WORKSPACE:-$HOME/Developer}"
+export DOTFILES_WORKSPACE="${DOTFILES_WORKSPACE:-$HOME/workspace}"
 
 # ── Performance: instant prompt for Starship ──────────────────────────────────
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/starship/init.zsh" ]]; then
@@ -77,22 +77,15 @@ if command -v fzf &>/dev/null; then
 fi
 
 # ── Language version managers ─────────────────────────────────────────────────
-# Python (pyenv)
-if command -v pyenv &>/dev/null; then
-  export PYENV_ROOT="$HOME/.pyenv"
-  export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init - zsh)"
-  command -v pyenv-virtualenv-init &>/dev/null && eval "$(pyenv virtualenv-init - zsh)"
-fi
-
-# Node (fnm — fast, modern alternative to nvm)
+# Node (fnm)
 if command -v fnm &>/dev/null; then
   eval "$(fnm env --use-on-cd --shell zsh)"
 fi
 
-# Legacy nvm support if present
-export NVM_DIR="$HOME/.nvm"
-[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+# Ruby + Python (mise)
+if command -v mise &>/dev/null; then
+  eval "$(mise activate zsh)"
+fi
 
 # Rust
 if [[ -f "$HOME/.cargo/env" ]]; then
@@ -103,15 +96,8 @@ fi
 export GOPATH="${GOPATH:-$HOME/go}"
 export PATH="$GOPATH/bin:$PATH"
 
-# Ruby (rbenv)
-if command -v rbenv &>/dev/null; then
-  eval "$(rbenv init - zsh)"
-fi
-
-# mise (if installed — complements other managers)
-if command -v mise &>/dev/null; then
-  eval "$(mise activate zsh)"
-fi
+# PostgreSQL
+export PATH="/opt/homebrew/opt/postgresql@14/bin:$PATH"
 
 # ── Modern CLI tools ──────────────────────────────────────────────────────────
 if command -v zoxide &>/dev/null; then
