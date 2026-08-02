@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal terminal environment for me.
+Personal terminal environment.
 
 ## What's included
 
