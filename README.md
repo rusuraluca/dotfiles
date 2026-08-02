@@ -32,7 +32,7 @@ dotfiles/
 | **Terminal** | iTerm2, Embark theme, JetBrains Mono Nerd Font, ligatures, blur |
 | **Productivity** | fzf, zoxide, eza, bat, fd, ripgrep, jq, yq, tree, btop, tmux |
 | **Git** | git, gh, lazygit, delta |
-| **Languages** | Python (pyenv), Node (fnm), Rust (rustup), Go, Ruby (rbenv), C/C++ (gcc) |
+| **Languages** | Python & Ruby (mise), Node (fnm), Rust (rustup), Go, C/C++ (gcc) |
 | **Containers** | Docker, kubectl, kubectx, helm |
 | **Editors** | VS Code, Cursor, Neovim (LSP, Treesitter, Telescope) |
 | **Zsh plugins** | autosuggestions, syntax-highlighting, fzf-tab |
@@ -98,7 +98,7 @@ source ~/.zshrc
 
 | Command | Description |
 |---------|-------------|
-| `projects` | Open project picker (fzf) in `~/Developer` |
+| `projects` | Open project picker (fzf) in `~/workspace` |
 | `update` | Update Homebrew, Oh My Zsh, dotfiles, Rust |
 | `health` | System health check |
 | `clean` | Clear caches (brew, pip, npm, docker) |
@@ -197,7 +197,7 @@ gh auth login
 Create `~/.zshrc.local` for machine-specific settings (not tracked in git):
 
 ```bash
-export DOTFILES_WORKSPACE="$HOME/work/projects"
+export DOTFILES_WORKSPACE="$HOME/workspace"
 ```
 
 ## Requirements
