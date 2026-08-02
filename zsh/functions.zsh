@@ -161,7 +161,8 @@ dotfiles-backup() {
 }
 
 # ── Git helpers ───────────────────────────────────────────────────────────────
-gpr() {
+# Push current branch and set upstream (named gpush to avoid oh-my-zsh gpr alias)
+gpush() {
   local branch
   branch=$(git branch --show-current)
   git push -u origin "$branch"
