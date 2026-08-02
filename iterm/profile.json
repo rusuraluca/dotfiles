@@ -1,0 +1,177 @@
+{
+  "Profiles": [
+    {
+      "Name": "Coding",
+      "Guid": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+      "Custom Command": "No",
+      "Command": "",
+      "Tags": ["default", "coding"],
+      "Badge Text": "",
+      "Custom Directory": "No",
+      "Initial Text": "",
+      "Working Directory": "",
+      "Use Transparency": true,
+      "Transparency": 0.12,
+      "Blur": true,
+      "Blur Radius": 20,
+      "Background Color": {
+        "Red Component": 0.11764705926179886,
+        "Green Component": 0.10980392247438431,
+        "Blue Component": 0.19215686619281769,
+        "Alpha Component": 0.88
+      },
+      "Foreground Color": {
+        "Red Component": 0.80392158031463623,
+        "Green Component": 0.83921569585800171,
+        "Blue Component": 0.95686274766921997,
+        "Alpha Component": 1
+      },
+      "Cursor Color": {
+        "Red Component": 0.80392158031463623,
+        "Green Component": 0.83921569585800171,
+        "Blue Component": 0.95686274766921997,
+        "Alpha Component": 1
+      },
+      "Cursor Text Color": {
+        "Red Component": 0.11764705926179886,
+        "Green Component": 0.10980392247438431,
+        "Blue Component": 0.19215686619281769,
+        "Alpha Component": 1
+      },
+      "Selection Color": {
+        "Red Component": 0.44313725829124451,
+        "Green Component": 0.47058823704719543,
+        "Blue Component": 0.60784316062927246,
+        "Alpha Component": 0.35
+      },
+      "Selected Text Color": {
+        "Red Component": 0.80392158031463623,
+        "Green Component": 0.83921569585800171,
+        "Blue Component": 0.95686274766921997,
+        "Alpha Component": 1
+      },
+      "Custom Color Preset": "Embark",
+      "Use Custom Window Title": false,
+      "Normal Font": "JetBrainsMonoNerdFont-Regular 13",
+      "Horizontal Spacing": 1,
+      "Vertical Spacing": 1,
+      "Use Ligatures": true,
+      "Scroll Wheel Mimics Trackpad": true,
+      "Smart Cursor Color": true,
+      "Minimum Contrast": 0,
+      "Silence Bell": true,
+      "Visual Bell": false,
+      "Flashing Bell": false,
+      "Ambiguous Double Width": false,
+      "Unicode Normalization": 0,
+      "Character Encoding": 4,
+      "Terminal Type": "xterm-256color",
+      "Set Local Environment Vars": 2,
+      "Environment": {
+        "DOTFILES_PROFILE": "coding"
+      },
+      "Bound Hosts": [],
+      "Status Bar Enabled": true,
+      "Hide Mouse Reporting In Full Screen Mode": true,
+      "Pasteboard History Enabled": true,
+      "Allow Window Size Change": true,
+      "Disable Window Resizing": false,
+      "Sync Title": false,
+      "Disable Smcup Rmcup": false,
+      "Disable Printing": false,
+      "Close Sessions On End": true,
+      "Terminal Guid": "A1B2C3D4-E5F6-7890-ABCD-EF1234567890",
+      "Process Type": 0,
+      "Shortcut": "",
+      "Background Image Location": "",
+      "Blur Radius": 20,
+      "Send text at start": "",
+      "Description": "Full developer environment with Embark theme, blur, and ligatures."
+    },
+    {
+      "Name": "Focus",
+      "Guid": "B2C3D4E5-F6A7-8901-BCDE-F12345678901",
+      "Custom Command": "No",
+      "Command": "",
+      "Tags": ["focus", "minimal"],
+      "Badge Text": "focus",
+      "Custom Directory": "No",
+      "Initial Text": "",
+      "Working Directory": "",
+      "Use Transparency": true,
+      "Transparency": 0.05,
+      "Blur": true,
+      "Blur Radius": 12,
+      "Background Color": {
+        "Red Component": 0.11764705926179886,
+        "Green Component": 0.10980392247438431,
+        "Blue Component": 0.19215686619281769,
+        "Alpha Component": 0.95
+      },
+      "Foreground Color": {
+        "Red Component": 0.80392158031463623,
+        "Green Component": 0.83921569585800171,
+        "Blue Component": 0.95686274766921997,
+        "Alpha Component": 1
+      },
+      "Cursor Color": {
+        "Red Component": 0.65882354974746704,
+        "Green Component": 0.69411766529083252,
+        "Blue Component": 0.7607843279838562,
+        "Alpha Component": 1
+      },
+      "Custom Color Preset": "Embark",
+      "Normal Font": "JetBrainsMonoNerdFont-Regular 14",
+      "Horizontal Spacing": 1,
+      "Vertical Spacing": 1.1,
+      "Use Ligatures": true,
+      "Scroll Wheel Mimics Trackpad": true,
+      "Smart Cursor Color": true,
+      "Silence Bell": true,
+      "Terminal Type": "xterm-256color",
+      "Set Local Environment Vars": 2,
+      "Environment": {
+        "DOTFILES_PROFILE": "focus"
+      },
+      "Description": "Minimal distractions — no dashboard, higher opacity, larger font."
+    },
+    {
+      "Name": "Debug",
+      "Guid": "C3D4E5F6-A7B8-9012-CDEF-123456789012",
+      "Custom Command": "No",
+      "Command": "",
+      "Tags": ["debug"],
+      "Badge Text": "debug",
+      "Custom Directory": "No",
+      "Use Transparency": true,
+      "Transparency": 0.08,
+      "Blur": true,
+      "Blur Radius": 16,
+      "Background Color": {
+        "Red Component": 0.11764705926179886,
+        "Green Component": 0.10980392247438431,
+        "Blue Component": 0.19215686619281769,
+        "Alpha Component": 0.92
+      },
+      "Foreground Color": {
+        "Red Component": 0.80392158031463623,
+        "Green Component": 0.83921569585800171,
+        "Blue Component": 0.95686274766921997,
+        "Alpha Component": 1
+      },
+      "Custom Color Preset": "Embark",
+      "Normal Font": "JetBrainsMonoNerdFont-Regular 12",
+      "Use Ligatures": true,
+      "Scroll Wheel Mimics Trackpad": true,
+      "Smart Cursor Color": true,
+      "Silence Bell": true,
+      "Terminal Type": "xterm-256color",
+      "Set Local Environment Vars": 2,
+      "Environment": {
+        "DOTFILES_PROFILE": "debug",
+        "STARSHIP_LOG": "debug"
+      },
+      "Description": "Extra diagnostics — shell tracing, debug env vars, smaller font."
+    }
+  ]
+}
